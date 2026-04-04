@@ -44,4 +44,42 @@ public class StudentController
          return  studentService.search(studentobj);
       }
 
+      @GetMapping("/search/name")
+      public ArrayList<student> searchByName(@RequestParam("name") String name)
+      {
+          return studentService.FindbyName(name);
+      }
+
+      @GetMapping("/search/name/contains")
+     public ArrayList<student> searchByNameContaining(@RequestParam("criteria") String criteria)
+      {
+          return studentService.findByNameContaing(criteria);
+      }
+
+       @GetMapping("/search/maths")
+      public ArrayList<student> searchByMathsGreaterThan(@RequestParam("criteria")int criteria){
+         return studentService.findByMathsGreaterThan(criteria);
+       }
+
+       @GetMapping("/pass")
+       public ArrayList<student> viewPassStudents()
+       {
+           return studentService.FindPassStudents();
+       }
+
+       @GetMapping("/fail")
+       public ArrayList<student> viewFailStudents(){
+         return studentService.FindFailStudents();
+       }
+
+       @GetMapping("/maths/top3")
+       public ArrayList<student> top3MathsStudents(){
+         return studentService.Top3MathsStudent();
+       }
+
+       @GetMapping("/sort/name")
+       public ArrayList<student> sortByName(){
+         return studentService.sortName();
+       }
+
 }

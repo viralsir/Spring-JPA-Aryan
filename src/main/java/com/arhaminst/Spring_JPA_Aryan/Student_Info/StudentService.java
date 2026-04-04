@@ -11,6 +11,7 @@ public class StudentService
 {
     @Autowired
     StudentRepo studentRepo;
+    final  private int PASSING_MARKS=35;
 
     public String addStudent(student studentobj)
     {
@@ -46,6 +47,36 @@ public class StudentService
     public Optional<student> search(student studentobj){
 
        return  studentRepo.findById(studentobj.getRollno());
+    }
+
+    public ArrayList<student> FindbyName(String name){
+
+         return studentRepo.findByName(name);
+    }
+
+    public ArrayList<student> findByNameContaing(String criteria){
+        return studentRepo.findByNameContaining(criteria);
+    }
+
+    public ArrayList<student> findByMathsGreaterThan(int criteria){
+
+        return studentRepo.findByMathsGreaterThan(criteria);
+    }
+
+    public ArrayList<student> FindPassStudents(){
+
+        return studentRepo.findByMathsGreaterThanAndScienceGreaterThan(PASSING_MARKS,PASSING_MARKS);
+    }
+    public ArrayList<student> FindFailStudents(){
+        return studentRepo.findByMathsLessThanOrScienceLessThan(PASSING_MARKS,PASSING_MARKS);
+    }
+    public ArrayList<student> Top3MathsStudent(){
+        return studentRepo.findTop3ByOrderByMathsDesc();
+    }
+
+    public ArrayList<student> sortName()
+    {
+        return studentRepo.findByOrderByName();
     }
 
 }
