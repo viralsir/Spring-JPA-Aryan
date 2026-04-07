@@ -13,11 +13,18 @@ public class StudentController
     @Autowired
     StudentService studentService;
 
-     @PostMapping
-     public String newStudent(@RequestBody student studentobj)
+     @PostMapping("/std/{std}")
+     public String newStudent(@RequestBody student studentobj,@PathVariable("std") int std)
      {
-          return studentService.addStudent(studentobj);
+
+          return studentService.addStudent(studentobj,std);
      }
+
+     @GetMapping("/std/{std}")
+     public ArrayList<student> viewStudentsByStd(@PathVariable("std")int std){
+         return studentService.getStudentsByStd(std);
+     }
+
 
      @GetMapping
      public ArrayList<student> viewall()

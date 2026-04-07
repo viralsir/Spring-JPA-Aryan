@@ -21,5 +21,6 @@ public interface StudentRepo extends JpaRepository<student,String>
     ArrayList<student> findByMathsGreaterThanAndScienceGreaterThan(int maths_passing_marks,int science_passing_marks);
     ArrayList<student> findByMathsLessThanOrScienceLessThan(int maths_passing_marks,int science_passing_marks);
     ArrayList<student> findTop3ByOrderByMathsDesc();
+    ArrayList<student> findByStandardStd(int std);
 
 }

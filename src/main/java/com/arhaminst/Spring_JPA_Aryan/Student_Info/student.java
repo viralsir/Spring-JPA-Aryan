@@ -1,7 +1,9 @@
 package com.arhaminst.Spring_JPA_Aryan.Student_Info;
 
+import com.arhaminst.Spring_JPA_Aryan.Standard_info.Standard;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class student
@@ -11,16 +13,36 @@ public class student
        String name;
        int maths;
        int science;
+       int total;
 
+       @ManyToOne
+       Standard standard;
+
+    public Standard getStandard() {
+        return standard;
+    }
+
+    public void setStandard(Standard standard) {
+        this.standard = standard;
+    }
+
+    public int getTotal() {
+        return total;
+    }
+
+    public void setTotal(int total) {
+        this.total = total;
+    }
 
     public student() {
     }
 
-    public student(String rollno, String name, int maths, int science) {
+    public student(String rollno, String name, int maths, int science,Standard standard) {
         this.rollno = rollno;
         this.name = name;
         this.maths = maths;
         this.science = science;
+        this.standard=standard;
     }
 
     public String getRollno() {

@@ -1,5 +1,6 @@
 package com.arhaminst.Spring_JPA_Aryan.Student_Info;
 
+import com.arhaminst.Spring_JPA_Aryan.Standard_info.StandardService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,11 +12,17 @@ public class StudentService
 {
     @Autowired
     StudentRepo studentRepo;
+
+    @Autowired
+    StandardService standardService;
+
     final  private int PASSING_MARKS=35;
 
-    public String addStudent(student studentobj)
+    public String addStudent(student studentobj,int std)
     {
 
+        studentobj.setTotal(studentobj.getMaths()+studentobj.getScience());
+        studentobj.setStandard(standardService.getStdByID(std));
         studentRepo.save(studentobj);
         return "Record inserted successfully";
     }
@@ -36,6 +43,11 @@ public class StudentService
 
          return studentlist;
     }
+
+    public ArrayList<student> getStudentsByStd(int std){
+        return studentRepo.findByStandardStd(std);
+    }
+
 
     public String delete(student studentobj){
 
